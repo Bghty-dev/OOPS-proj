@@ -7,6 +7,11 @@
 // Defines the header guard named TURNMANAGER_H.
 // This is a C++ preprocessor directive, not an OOP feature.
 
+#include "civ.h"
+#include "terrain.h"
+#include <string>
+#include <vector>
+
 class TurnManager
 // Defines a class named TurnManager.
 // OOP CONCEPT: ABSTRACTION — this class groups the data and operations
@@ -32,34 +37,37 @@ private:
     // have completed their turns.
     // Keeping it private protects the turn manager's internal state.
 
+    Civ** civs;
+    // The civilizations taking turns, indexed by player number.
+    // NULL when the manager is created without any civilizations.
+
+    World* world;
+    // The map that the units and cities act on.
+
+    vector<string> log;
+    // Important events (such as defeats) for the display to show.
+
+    void addLog(string line);
+
     // The following functions are private because they are internal
     // operations used by the TurnManager to coordinate a turn.
     // OOP CONCEPT: ENCAPSULATION — the implementation details are
     // hidden from other classes.
 
     void processWorkerActions();
-    // Placeholder for coordinating worker actions during a turn.
-    // Later, we will connect this function to the Worker interface
-    // created by your teammate.
+    // Moves the current civilization's workers through Civ::moveUnits.
 
     void processUnitActions();
-    // Placeholder for coordinating military and other unit actions.
-    // Later, we will connect this function to the Unit interface.
-    // The actual unit movement and combat rules belong to the Unit
-    // or Combat system, not directly inside this function.
+    // Moves the current civilization's settlers and warriors.
+    // Settlers that settle found new cities through the Civ.
 
     void processResources();
-    // Placeholder for coordinating economic updates.
-    // Later, this will connect to the economy or city system to handle
-    // income, production, and worker maintenance at the correct time.
+    // Runs the current civilization's economy through Civ::runEconomy:
+    // city growth, production, unit upkeep and gold.
 
     void checkDefeatConditions();
-    // Placeholder for coordinating defeat checks.
-    // Your game has two defeat conditions:
-    // 1. Economic defeat due to bankruptcy.
-    // 2. Military defeat when an enemy captures the capital.
-    // The actual rules will be implemented through the appropriate
-    // economy, combat, and civilization interfaces.
+    // Marks a civilization as defeated when it goes bankrupt or when
+    // its capital has been captured.
 
 public:
     // OOP CONCEPT: ABSTRACTION — public functions provide the operations
@@ -70,7 +78,10 @@ public:
     // Constructor: initializes the TurnManager when an object is created.
     // numberOfPlayers specifies how many players participate initially.
     // Example: TurnManager manager(3);
-    // A later version will need to handle eliminated players safely.
+
+    TurnManager(int numberOfPlayers, Civ* civList[], World* theWorld);
+    // Overloaded constructor: also connects the civilizations and the map.
+    // Example: TurnManager manager(3, civs, &world);
 
     void startTurn();
     // Declares the function that announces or initializes the current
@@ -101,6 +112,29 @@ public:
     // Getter function that returns the current round number.
     // OOP CONCEPT: ENCAPSULATION — provides controlled read access.
     // const indicates that this function does not modify the object.
+
+    int getActivePlayers() const;
+    // Returns how many civilizations have not been defeated.
+
+    void updateDefeats();
+    // Called by the game module right after a capture so that a fallen
+    // capital is noticed immediately.
+
+    bool isHumanTurn() const;
+    // True when the current player is controlled by a human.
+    // playTurn() then only starts the turn and waits for the player.
+
+    void finishHumanTurn();
+    // Called by the display when the human ends their turn:
+    // runs the economy, checks defeat, and moves on to the next player.
+
+    const vector<string>& getLog() const;
+
+    bool isGameOver() const;
+    // True when at most one civilization is still active.
+
+    int getWinner() const;
+    // Returns the index of the last active civilization, or -1.
 };
 
 #endif
