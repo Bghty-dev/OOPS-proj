@@ -36,7 +36,7 @@ terrain.h:
 
 
 civ.h:
-    one civilization (human or AI). owns its gold, cities and units and decides what they do each turn
+    one civilization - owns its gold, cities and units and decides what they do each turn
     public functions: addCity, addUnit, startTurn, moveUnits, runEconomy, stepUnit, settleUnit, setProductionChooser,
     setHuman, isHuman, removeUnit, releaseCity, getUnitAt, getDefenderAt, countWarriorsAt, countUnits, isBankrupt,
     isCapitalLost, isDefeated, setDefeated, getName, getGold, getIncome, getCityCount, getCity, getUnitCount,
