@@ -85,6 +85,8 @@ TurnManager.h:
     isHumanTurn, getCurrentPlayer, getRoundNumber, getActivePlayers, isGameOver, getWinner, getLog
     concepts: encapsulation (phase functions are private), abstraction (callers only use playTurn),
     function overloading (two constructors)
+
+TurnManager.cpp:(described in dept as it is the main function)
 1. TurnManager(int numberOfPlayers) — Constructor
 Initializes the number of players, current player index, and round number.
 Concept: Constructor — initializes an object when it is created.
