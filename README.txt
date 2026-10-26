@@ -1,7 +1,6 @@
 
 To compile:
 
-use makefile or run
 g++ main.cpp display.cpp game.cpp terrain.cpp unit.cpp city.cpp civ.cpp TurnManager.cpp -o civ
 
 
@@ -11,6 +10,22 @@ CS25B1015 - Tanuj
 CS25I1029 - Nikhil M
 CS25I1033 - Aagash Vignesh S
 CS25I1056 - Om Chouhan
+
+
+Tutorial:
+
+At the start of the game, you will be prmpted with world size, civ count and which civ you would like to play as
+On the left, the whole map will be displayed with units and cities belonging to each civ being colored appropriately
+On the right you will be able to see which city and which unit is currently selected
+
+Every turn you will be given the option to command what your cities produce, and where your units move
+
+Cities can produce units - warriors, settlers or workers
+Warriors are military units that can attack other units or capture unguarded cities
+Settlers can found a new city when far away from any other City
+
+Game ends when all opposing civs are destroyed
+
 
 
 The program is divided into the following modules:
