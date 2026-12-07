@@ -86,6 +86,48 @@ TurnManager.h:
     concepts: encapsulation (phase functions are private), abstraction (callers only use playTurn),
     function overloading (two constructors)
 
+TurnManager.cpp:(described in dept as it is the main function)
+1. TurnManager(int numberOfPlayers) — Constructor
+Initializes the number of players, current player index, and round number.
+Concept: Constructor — initializes an object when it is created.
+2. startTurn()
+Displays the current round number and player information at the beginning of a turn.
+Concept: Encapsulation — accesses the object's internal state through a member function.
+3. playTurn()
+Coordinates turn execution by calling worker actions, unit actions, resource processing, and defeat-condition checks.
+Concept: Abstraction — provides a single function to coordinate the turn-processing sequence.
+4. processWorkerActions()
+Acts as a placeholder for integrating worker-related operations.
+Concept: Encapsulation — keeps internal helper functions private.
+5. processUnitActions()
+Acts as a placeholder for integrating unit actions and movement.
+Concept: Encapsulation — hides internal coordination details from external code.
+6. processResources()
+Acts as a placeholder for integrating resource updates and maintenance costs.
+Concept: Modularity — separates resource processing from turn management.
+7. checkDefeatConditions()
+Acts as a placeholder for checking defeat conditions, such as bankruptcy or enemy capture of the capital.
+Concept: Modularity — separates defeat-condition checking from turn progression.
+8. endTurn()
+Ends the current player's turn and calls nextPlayer() to advance the game.
+Concept: Abstraction — provides a single operation for handling turn completion.
+9. nextPlayer()
+Advances the current player index. When all players have completed their turns, it resets the index and increments the round number.
+Concept: Encapsulation — manages turn progression through the class's member functions.
+10. getCurrentPlayer() const
+Returns the index of the current player without modifying the object's state.
+Concept: Encapsulation and const-correctness.
+11. getRoundNumber() const
+Returns the current round number without modifying the object's state.
+Concept: Encapsulation and const-correctness.
+OOP Concepts and Design Principles
+Encapsulation: Internal turn-management data is stored in private data members, and public member functions provide controlled access.
+Abstraction: Functions such as playTurn() and endTurn() provide a simple interface for coordinating turn management.
+Modularity: Worker actions, unit actions, resource processing, and defeat-condition checks are separated into individual functions.
+Constructors: The constructor initializes the object's state when a TurnManager object is created.
+Const-correctness: Getter functions use const to indicate that they do not modify the object's state.
+
+**Note: The worker, unit, resource, and defeat-checking functions are currently placeholders for future integration. Inheritance, runtime polymorphism, and composition have not yet been implemented in this prototype.**
 
 game.h:
     creates the game from the player's choices, runs the AI turns, and is the only module the display talks to
