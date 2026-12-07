@@ -1,4 +1,5 @@
 #include"unit.h"
+#include"util.h"
 #include<iostream>
 #include<cstdlib>
 #include<algorithm>
@@ -147,9 +148,7 @@ bool settler::wantsToSettle() const {
     return ready ;
 }
 
-warrior::warrior(int a, int b) : Unit(a , b) {
-    health = MAX_HEALTH ;
-}
+warrior::warrior(int a, int b) : Unit(a , b) {}
 
 UnitType warrior::type() const {
     return WARRIOR ;
@@ -183,18 +182,21 @@ bool warrior::combat(warrior& defender) {
     return health > 0 ;
 }
 
-int warrior::getHealth() const {
+Fighter::Fighter() {
+    health = MAX_HEALTH ;
+}
+
+int Fighter::getHealth() const {
     return health ;
 }
 
-int warrior::getMaxHealth() const {
+int Fighter::getMaxHealth() const {
     return MAX_HEALTH ;
 }
 
 void warrior::resetMove() {
     Unit::resetMove() ;
-    health += HEAL_PER_TURN ;
-    if(health > MAX_HEALTH) health = MAX_HEALTH ;
+    health = clampTo(health + HEAL_PER_TURN , 0 , MAX_HEALTH) ;
 }
 
 pop::pop(int a , int b) : Unit(a , b) {}

@@ -1,4 +1,5 @@
 #include "game.h"
+#include <stdexcept>
 #include <cmath>
 #include <cstdlib>
 using namespace std;
@@ -15,9 +16,8 @@ static int chebyshev(int x1, int y1, int x2, int y2) {
 
 Game::Game(int worldSize, int civCount, int humanIndex, unsigned int seed) {
     srand(seed);
-    if (civCount < MIN_CIVS) civCount = MIN_CIVS;
-    if (civCount > MAX_CIVS) civCount = MAX_CIVS;
-    if (humanIndex < 0 || humanIndex >= civCount) humanIndex = 0;
+    if (civCount < MIN_CIVS || civCount > MAX_CIVS) throw invalid_argument("civilization count out of range");
+    if (humanIndex < 0 || humanIndex >= civCount) throw invalid_argument("invalid civilization choice");
 
     world_ = new World(worldSize, seed);
     civCount_ = civCount;

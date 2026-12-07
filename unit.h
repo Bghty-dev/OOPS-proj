@@ -52,10 +52,17 @@ class settler : public Unit {
     // Assumption : settles in a single move  
 } ;
 
-class warrior : public Unit {
-    private :
+class Fighter {
+    protected :
     int health ;
 
+    public :
+    Fighter() ;
+    int getHealth() const ;
+    int getMaxHealth() const ;
+} ;
+
+class warrior : public Unit , public Fighter {
     public :
     warrior(int = 0 , int = 0 ) ;
     UnitType type() const ;
@@ -63,8 +70,6 @@ class warrior : public Unit {
     void move(const World& map) ;
     coor w_move(int,int) ;  // Since warrrior can only move to a valid coordinate , therefor no default value 
     bool combat(warrior& defender) ;
-    int getHealth() const ;
-    int getMaxHealth() const ;
     void resetMove() ;
 } ;
 

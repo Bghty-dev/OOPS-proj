@@ -3,6 +3,7 @@
 #include <ctime>
 #include <iostream>
 #include <sstream>
+#include <stdexcept>
 #include <string>
 #include <vector>
 #include "game.h"
@@ -396,8 +397,14 @@ void runDisplay() {
         int humanChoice;
         if (!askNumber("Choose", 1, civCount, humanChoice)) return;
 
-        Game* game = new Game(WORLD_SIZES[sizeChoice - 1], civCount, humanChoice - 1, (unsigned int)time(NULL));
-        bool finished = playGame(game);
+        Game* game = NULL;
+        bool finished = false;
+        try {
+            game = new Game(WORLD_SIZES[sizeChoice - 1], civCount, humanChoice - 1, (unsigned int)time(NULL));
+            finished = playGame(game);
+        } catch (exception& e) {
+            cout << "Error: " << e.what() << endl;
+        }
         delete game;
         if (!finished) return;
 

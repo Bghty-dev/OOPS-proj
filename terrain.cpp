@@ -1,4 +1,5 @@
 #include "terrain.h"
+#include <stdexcept>
 
 World::World(int size, unsigned int seed)
     : size_(validSize(size)), randomState_(seed) {
@@ -16,10 +17,12 @@ bool World::inBounds(int x, int y) const {
 }
 
 const Tile& World::at(int x, int y) const {
+    if (!inBounds(x, y)) throw std::out_of_range("tile outside the map");
     return tiles_[y][x];
 }
 
 Tile& World::at(int x, int y) {
+    if (!inBounds(x, y)) throw std::out_of_range("tile outside the map");
     return tiles_[y][x];
 }
 

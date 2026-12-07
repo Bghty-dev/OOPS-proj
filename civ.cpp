@@ -98,9 +98,13 @@ bool Civ::settleUnit(int index) {
     return true;
 }
 
-bool Civ::isBankrupt() const { return bankrupt_; }
+bool Civ::isBankrupt() const {
+    return bankrupt_;
+}
 
-bool Civ::isCapitalLost() const { return capitalLost_; }
+bool Civ::isCapitalLost() const {
+    return capitalLost_;
+}
 
 bool Civ::removeUnit(Unit* unit) {
     for (int i = 0; i < (int)units_.size(); i++) {
@@ -152,10 +156,18 @@ bool Civ::isGarrison(Unit* unit) const {
     return false;
 }
 
-bool Civ::isDefeated() const { return defeated_; }
-void Civ::setDefeated() { defeated_ = true; }
-void Civ::setHuman(bool human) { human_ = human; }
-bool Civ::isHuman() const { return human_; }
+bool Civ::isDefeated() const {
+    return defeated_;
+}
+void Civ::setDefeated() {
+    defeated_ = true;
+}
+void Civ::setHuman(bool human) {
+    human_ = human;
+}
+bool Civ::isHuman() const {
+    return human_;
+}
 
 CityType Civ::nextCityType() const {
     if (cities_.size() == 0) return CAPITAL;

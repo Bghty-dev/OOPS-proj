@@ -75,8 +75,8 @@ unit.h:
     public functions: move, step, wantsToSettle, type, maintenance, x, y, hasMoved, markMoved, resetMove,
     combat, w_move, getHealth, getMaxHealth, createUnit, unitBaseCost, unitName
     classes: coor, Unit (abstract), settler, warrior, pop (the worker)
-    concepts: inheritance and polymorphism (virtual functions overridden by each unit type), operator overloading
-    (coor assignment), factory function (createUnit), encapsulation
+    concepts: inheritance (all units inherit from a unit base class), composition (units store their coordinates) and polymorphism 
+    (virtual functions overridden by each unit type), operator overloading(coor assignment), factory function (createUnit), encapsulation
 
 
 TurnManager.h:

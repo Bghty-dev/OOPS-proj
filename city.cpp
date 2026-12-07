@@ -61,7 +61,9 @@ Unit* City::produce() {
     return createUnit(producing_, x_, y_);
 }
 
-void City::setProduction(UnitType t) { producing_ = t; }
+void City::setProduction(UnitType t) {
+    producing_ = t;
+}
 
 int City::x() const { return x_; }
 int City::y() const { return y_; }
@@ -87,9 +89,13 @@ int City::distanceTo(int px, int py) const {
     return max(abs(px - x_), abs(py - y_));
 }
 
-CityType CapitalCity::type() const { return CAPITAL; }
+CityType CapitalCity::type() const {
+    return CAPITAL;
+}
 
-CityType MilitaryCity::type() const { return MILITARY; }
+CityType MilitaryCity::type() const {
+    return MILITARY;
+}
 
 int MilitaryCity::unitCost(UnitType t) const {
     int cost = City::unitCost(t);
@@ -97,7 +103,9 @@ int MilitaryCity::unitCost(UnitType t) const {
     return cost;
 }
 
-CityType EconomyCity::type() const { return ECONOMY; }
+CityType EconomyCity::type() const {
+    return ECONOMY;
+}
 
 double EconomyCity::goldMultiplier() const {
     return ECONOMY_GOLD_PERCENT / 100.0;
